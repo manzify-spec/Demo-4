@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEST Kochi — Smart Budget Stays · Rooms, Dorms & Rooftop Café</title>
+<meta name="description" content="NEST is a bright, friendly budget hotel in the heart of Kochi — private rooms, clean dorms, a rooftop café and an unbeatable location near the metro, Marine Drive and Fort Kochi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7EC;
+    --paper:#FFFDF8;
+    --ink:#1C1B2E;
+    --ink2:#54526A;
+    --grape:#4A3FE0;
+    --grape-d:#3A30C0;
+    --coral:#FF5A36;
+    --mango:#FFB22E;
+    --jade:#15B79A;
+    --line:rgba(28,27,46,.12);
+    --disp:'Outfit',system-ui,sans-serif;
+    --body:'Plus Jakarta Sans',system-ui,sans-serif;
+    --sp:clamp(64px,8vw,118px);
+    --r:26px;
+    --rs:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--cream);font-weight:400;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.04;letter-spacing:-.02em}
+  ::selection{background:var(--mango);color:var(--ink)}
+
+  .wrap{width:min(1200px,92vw);margin-inline:auto}
+  .sec{padding-block:var(--sp)}
+  .pill{display:inline-flex;align-items:center;gap:.5em;font-weight:700;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;background:var(--mango);color:var(--ink);padding:7px 15px;border-radius:100px}
+  .pill.grape{background:var(--grape);color:#fff}
+  .pill.coral{background:var(--coral);color:#fff}
+  .pill.jade{background:var(--jade);color:#fff}
+  .pill.ghost{background:#fff;border:1.5px solid var(--ink);color:var(--ink)}
+
+  .btn{font-family:var(--disp);font-weight:700;font-size:.92rem;padding:15px 28px;border-radius:100px;display:inline-flex;align-items:center;gap:.55em;cursor:pointer;border:2px solid transparent;transition:.28s cubic-bezier(.2,.8,.2,1)}
+  .btn .ar{transition:.28s}
+  .btn:hover .ar{transform:translateX(4px)}
+  .btn.grape{background:var(--grape);color:#fff}
+  .btn.grape:hover{background:var(--grape-d);transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(74,63,224,.6)}
+  .btn.coral{background:var(--coral);color:#fff}
+  .btn.coral:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(255,90,54,.6)}
+  .btn.dark{background:var(--ink);color:#fff}
+  .btn.dark:hover{transform:translateY(-2px)}
+  .btn.line{background:#fff;border-color:var(--ink);color:var(--ink)}
+  .btn.line:hover{background:var(--ink);color:#fff}
+  .btn.white{background:#fff;color:var(--ink)}
+  .btn.white:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(0,0,0,.3)}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+  .ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--grape),var(--coral));border-radius:var(--rs)}
+  .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s}
+
+  /* ---- nav ---- */
+  header.nav{position:sticky;top:0;z-index:60;transition:.4s;padding-top:14px}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;background:#fff;border:1.5px solid var(--ink);border-radius:100px;padding:0 10px 0 24px;box-shadow:0 6px 0 var(--ink);transition:.3s}
+  header.nav.scrolled .nav-in{box-shadow:0 3px 0 var(--ink)}
+  .brand{font-family:var(--disp);font-weight:900;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .brand .b{width:16px;height:16px;border-radius:5px;background:var(--coral);transform:rotate(12deg)}
+  .nav-links{display:flex;gap:26px}
+  .nav-links a{font-weight:600;font-size:.92rem;color:var(--ink);transition:.25s}
+  .nav-links a:hover{color:var(--grape)}
+  .nav-r{display:flex;align-items:center;gap:12px}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:10px}
+  .burger span{width:24px;height:2.5px;background:var(--ink);border-radius:3px;transition:.3s}
+  .burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  @media(max-width:980px){.nav-links,.nav-r .btn{display:none}.burger{display:flex}}
+
+  .drawer{position:fixed;inset:0;background:var(--grape);z-index:65;display:flex;flex-direction:column;justify-content:center;padding:0 9vw;gap:4px;transform:translateY(-100%);transition:.5s cubic-bezier(.5,.1,.2,1)}
+  .drawer.open{transform:none}
+  .drawer a{font-family:var(--disp);font-weight:800;font-size:2.2rem;color:#fff;padding:10px 0}
+  .drawer .btn{margin-top:24px;align-self:flex-start}
+
+  /* ---- hero ---- */
+  .hero{padding-block:clamp(36px,5vw,64px) var(--sp)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,64px);align-items:center}
+  .hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem);font-weight:900;letter-spacing:-.035em;line-height:.98}
+  .hl{position:relative;display:inline-block;color:var(--grape);z-index:1}
+  .hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6%;height:34%;background:var(--mango);z-index:-1;border-radius:6px;transform:rotate(-1.5deg)}
+  .hero p.lede{font-size:1.12rem;color:var(--ink2);max-width:42ch;margin:24px 0 30px;font-weight:500}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .hero-stats{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap}
+  .hs b{font-family:var(--disp);font-weight:900;font-size:1.7rem;display:block;line-height:1}
+  .hs span{font-size:.8rem;color:var(--ink2);font-weight:600}
+  .hero-art{position:relative}
+  .hero-art .ph{aspect-ratio:4/4.3;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+  .badge{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:9px 15px;font-family:var(--disp);font-weight:700;font-size:.84rem;box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;gap:8px;z-index:2}
+  .badge .d{width:10px;height:10px;border-radius:50%}
+  .badge.b1{top:18px;left:-18px;transform:rotate(-4deg)}
+  .badge.b2{top:42%;right:-22px;transform:rotate(4deg)}
+  .badge.b3{bottom:24px;left:-12px;transform:rotate(3deg)}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:46px}.badge.b1{left:6px}.badge.b3{left:6px}.badge.b2{right:6px}}
+
+  /* ---- trust strip ---- */
+  .trust{background:var(--ink);color:#fff;overflow:hidden}
+  .trust .track{display:flex;white-space:nowrap;animation:scroll 24s linear infinite;font-family:var(--disp);font-weight:700;font-size:.98rem;padding:15px 0}
+  .trust .track span{padding:0 26px;display:inline-flex;gap:26px;align-items:center}
+  .trust .track span::after{content:"●";color:var(--mango);font-size:.6rem}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.trust .track{animation:none}}
+
+  /* ---- why / perks ---- */
+  .sechead{max-width:62ch;margin-bottom:48px}
+  .sechead.center{margin-inline:auto;text-align:center}
+  .sechead h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;letter-spacing:-.03em;margin-top:14px}
+  .sechead p{color:var(--ink2);font-size:1.05rem;margin-top:14px;font-weight:500}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .perk{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:30px;box-shadow:6px 6px 0 var(--ink);transition:.28s}
+  .perk:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+  .perk .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;margin-bottom:20px}
+  .perk .ic svg{width:28px;height:28px;color:#fff}
+  .perk h4{font-size:1.25rem;font-weight:800;margin-bottom:8px}
+  .perk p{font-size:.92rem;color:var(--ink2);font-weight:500}
+  @media(max-width:820px){.perks{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.perks{grid-template-columns:1fr}}
+
+  /* ---- rooms ---- */
+  .rooms{background:var(--grape);color:#fff}
+  .rooms .sechead h2{color:#fff}
+  .rooms .sechead p{color:rgba(255,255,255,.82)}
+  .room-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .room{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 rgba(0,0,0,.35);transition:.28s}
+  .room:hover{transform:translateY(-4px)}
+  .room .ph{aspect-ratio:16/9;border-radius:0;border-bottom:2px solid var(--ink)}
+  .room:hover .ph img{transform:scale(1.06)}
+  .room .rb{padding:24px 26px 26px;color:var(--ink);display:flex;flex-direction:column;flex:1}
+  .room .rtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .room h3{font-size:1.5rem;font-weight:800}
+  .room .sleeps{font-family:var(--disp);font-weight:700;font-size:.82rem;background:var(--cream);border:1.5px solid var(--ink);border-radius:100px;padding:5px 12px;white-space:nowrap}
+  .room p{font-size:.92rem;color:var(--ink2);font-weight:500;margin-bottom:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+  .chips span{font-size:.76rem;font-weight:600;background:var(--cream);border-radius:100px;padding:6px 12px;color:var(--ink)}
+  .room .btn{margin-top:auto;align-self:flex-start}
+  @media(max-width:760px){.room-grid{grid-template-columns:1fr}}
+
+  /* ---- social spaces ---- */
+  .spaces{background:var(--cream)}
+  .sp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .sp{border:2px solid var(--ink);border-radius:var(--r);padding:26px;background:#fff;transition:.28s;box-shadow:5px 5px 0 var(--ink)}
+  .sp:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+  .sp .em{font-size:1.7rem;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;border:2px solid var(--ink)}
+  .sp h4{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+  .sp p{font-size:.86rem;color:var(--ink2);font-weight:500}
+  @media(max-width:880px){.sp-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.sp-grid{grid-template-columns:1fr}}
+
+  /* ---- explore ---- */
+  .explore{background:var(--coral);color:#fff}
+  .explore .sechead h2{color:#fff}
+  .explore .sechead p{color:rgba(255,255,255,.9)}
+  .ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ex{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);padding:26px;box-shadow:6px 6px 0 rgba(0,0,0,.3);transition:.28s}
+  .ex:hover{transform:translateY(-4px)}
+  .ex .dist{font-family:var(--disp);font-weight:900;font-size:1.6rem;color:var(--grape)}
+  .ex .dist small{font-family:var(--body);font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-left:5px}
+  .ex h4{font-size:1.15rem;font-weight:800;margin:14px 0 7px}
+  .ex p{font-size:.88rem;color:var(--ink2);font-weight:500}
+  @media(max-width:820px){.ex-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.ex-grid{grid-template-columns:1fr}}
+
+  /* ---- reviews ---- */
+  .reviews{background:var(--paper)}
+  .score-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:44px}
+  .sc{display:flex;align-items:center;gap:12px;background:var(--cream);border:2px solid var(--ink);border-radius:18px;padding:14px 22px;box-shadow:4px 4px 0 var(--ink)}
+  .sc .v{font-family:var(--disp);font-weight:900;font-size:1.8rem;line-height:1}
+  .sc .s b{display:block;font-weight:700;font-size:.84rem}
+  .sc .s span{font-size:.74rem;color:var(--ink2)}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rc{background:var(--cream);border:2px solid var(--ink);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink)}
+  .rc .st{color:var(--mango);font-size:1rem;letter-spacing:.18em;margin-bottom:12px;-webkit-text-stroke:.4px var(--ink)}
+  .rc blockquote{font-size:.98rem;font-weight:500;color:var(--ink);flex:1;line-height:1.6}
+  .rc .who{display:flex;align-items:center;gap:11px;margin-top:20px}
+  .rc .av{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--disp);font-weight:800;flex:none}
+  .rc .nm{font-weight:700;font-size:.9rem}
+  .rc .mt{font-size:.76rem;color:var(--ink2)}
+  @media(max-width:880px){.rev-grid{grid-template-columns:1fr}}
+
+  /* ---- faq ---- */
+  .faq{background:var(--cream)}
+  .faq-list{max-width:780px;margin-inline:auto;display:flex;flex-direction:column;gap:12px}
+  .qa{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+  .qa button{width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:22px 24px;font-family:var(--disp);font-weight:700;font-size:1.05rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .qa .sign{width:26px;height:26px;flex:none;border-radius:8px;background:var(--grape);color:#fff;display:grid;place-items:center;font-size:1.3rem;line-height:1;transition:.3s}
+  .qa.open .sign{background:var(--coral);transform:rotate(45deg)}
+  .qa .ans{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .qa .ans p{padding:0 24px 22px;color:var(--ink2);font-weight:500;font-size:.94rem}
+
+  /* ---- cta band ---- */
+  .ctaband{background:var(--ink);color:#fff;text-align:center}
+  .ctaband h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:900;letter-spacing:-.03em}
+  .ctaband p{color:rgba(255,255,255,.78);max-width:46ch;margin:16px auto 30px;font-weight:500;font-size:1.05rem}
+  .ctaband .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* ---- contact ---- */
+  .contact{background:var(--paper)}
+  .con-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,60px);align-items:stretch}
+  .con-info h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:900;letter-spacing:-.03em;margin:14px 0 16px}
+  .con-info>p{color:var(--ink2);max-width:42ch;margin-bottom:26px;font-weight:500}
+  .con-row{display:flex;gap:14px;padding:16px 0;border-bottom:1.5px solid var(--line)}
+  .con-row .ic{width:44px;height:44px;border-radius:13px;border:2px solid var(--ink);display:grid;place-items:center;flex:none}
+  .con-row .ic svg{width:20px;height:20px}
+  .con-row .k{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+  .con-row .v{font-weight:700;font-size:1.02rem}
+  .con-row .v a:hover{color:var(--grape)}
+  .map{border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;min-height:420px;position:relative;box-shadow:6px 6px 0 var(--ink)}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .map .ml{position:absolute;left:18px;bottom:18px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 18px;box-shadow:4px 4px 0 var(--ink)}
+  .map .ml .k{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--coral)}
+  .map .ml .v{font-family:var(--disp);font-weight:800}
+  @media(max-width:820px){.con-grid{grid-template-columns:1fr}.map{min-height:320px}}
+
+  /* ---- footer ---- */
+  footer{background:var(--ink);color:#c8c7d8;padding-top:clamp(54px,7vw,84px)}
+  .foot-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.1fr;gap:34px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-brand .brand{color:#fff}
+  .foot-brand p{font-size:.86rem;color:rgba(200,199,216,.7);max-width:32ch;margin-top:16px;line-height:1.7;font-weight:500}
+  .foot-soc{display:flex;gap:10px;margin-top:20px}
+  .foot-soc a{width:40px;height:40px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);display:grid;place-items:center;color:#c8c7d8;transition:.3s}
+  .foot-soc a:hover{background:var(--mango);border-color:var(--mango);color:var(--ink)}
+  .foot-col h5{font-family:var(--disp);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mango);margin-bottom:18px}
+  .foot-col a,.foot-col p{display:block;font-size:.88rem;color:rgba(200,199,216,.78);margin-bottom:11px;font-weight:500;transition:.3s}
+  .foot-col a:hover{color:#fff;padding-left:4px}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0;font-size:.78rem;color:rgba(200,199,216,.55)}
+  .credit a{color:var(--mango);font-weight:700}
+  .credit a:hover{text-decoration:underline}
+  @media(max-width:880px){.foot-top{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+  @media(max-width:520px){.foot-top{grid-template-columns:1fr}}
+
+  /* ---- floating whatsapp ---- */
+  .wa{position:fixed;right:20px;bottom:20px;z-index:80;width:60px;height:60px;border-radius:50%;background:#25D366;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;transition:.3s;animation:bob 2.6s ease-in-out infinite}
+  .wa:hover{transform:translateY(-3px)}
+  .wa svg{width:30px;height:30px;color:#fff}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @media(prefers-reduced-motion:reduce){.wa{animation:none}}
+
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand"><span class="b"></span>NEST</a>
+    <nav class="nav-links">
+      <a href="#why">Why NEST</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#spaces">Spaces</a>
+      <a href="#explore">Kochi</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-r">
+      <a href="#contact" class="btn grape">Enquire <span class="ar">→</span></a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <a href="#why">Why NEST</a>
+  <a href="#rooms">Rooms &amp; Dorms</a>
+  <a href="#spaces">Spaces</a>
+  <a href="#explore">Explore Kochi</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact" class="btn white">Enquire <span class="ar">→</span></a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="pill">★ Smart stays in Kochi</span>
+      <h1 style="margin-top:18px">Stay in the<br>middle of it all,<br>for <span class="hl">way less</span>.</h1>
+      <p class="lede">A bright little hotel in the heart of Kochi — comfy private rooms, spotless dorms and a rooftop café full of people worth meeting. Spend less on the bed, more on the city.</p>
+      <div class="hero-cta">
+        <a href="#rooms" class="btn coral">See rooms &amp; dorms <span class="ar">→</span></a>
+        <a href="#explore" class="btn line">What's nearby</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><b>24h</b><span>Reception &amp; check-in</span></div>
+        <div class="hs"><b>2 min</b><span>To the metro</span></div>
+        <div class="hs"><b>★ 4.6</b><span>From 3,000+ guests</span></div>
+      </div>
+    </div>
+    <div class="hero-art reveal d1">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1100&q=80" alt="Bright, cosy NEST room" onerror="this.style.opacity=0"></div>
+      <div class="badge b1"><span class="d" style="background:var(--jade)"></span>Free fast Wi-Fi</div>
+      <div class="badge b2"><span class="d" style="background:var(--grape)"></span>Rooftop café ☕</div>
+      <div class="badge b3"><span class="d" style="background:var(--coral)"></span>No hidden fees</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST STRIP ===== -->
+<div class="trust" aria-hidden="true">
+  <div class="track">
+    <span>Free Wi-Fi</span><span>24-Hour Reception</span><span>Spotless &amp; Secure</span><span>Free Cancellation</span><span>Rooftop Café</span><span>Luggage Storage</span><span>Near the Metro</span>
+    <span>Free Wi-Fi</span><span>24-Hour Reception</span><span>Spotless &amp; Secure</span><span>Free Cancellation</span><span>Rooftop Café</span><span>Luggage Storage</span><span>Near the Metro</span>
+  </div>
+</div>
+
+<!-- ===== WHY / PERKS ===== -->
+<section class="why sec" id="why">
+  <div class="wrap">
+    <div class="sechead center reveal">
+      <span class="pill grape">Why guests pick NEST</span>
+      <h2>Budget-friendly, never bare-bones.</h2>
+      <p>The fun bits of a hostel, the comfort of a hotel, and a bill that won't ruin the trip.</p>
+    </div>
+    <div class="perks">
+      <div class="perk reveal">
+        <div class="ic" style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h4>Unbeatable location</h4>
+        <p>Steps from the metro and Marine Drive, with a ferry to Fort Kochi round the corner.</p>
+      </div>
+      <div class="perk reveal d1">
+        <div class="ic" style="background:var(--grape)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h4>Spotless &amp; secure</h4>
+        <p>Daily housekeeping, CCTV, key-card access and a personal locker for every bed.</p>
+      </div>
+      <div class="perk reveal d2">
+        <div class="ic" style="background:var(--jade)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13a9 9 0 0114 0M8.5 16.5a5 5 0 017 0M2 9.5a14 14 0 0120 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></div>
+        <h4>Free fast Wi-Fi</h4>
+        <p>Proper fibre that streams and works-from-anywhere, in every room and the café.</p>
+      </div>
+      <div class="perk reveal">
+        <div class="ic" style="background:var(--mango)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h12v-7a3 3 0 00-3-3H4zM16 11h2a2 2 0 012 2v2a2 2 0 01-2 2h-2M7 4v2M10 4v2M13 4v2"/></svg></div>
+        <h4>Social rooftop café</h4>
+        <p>Filter coffee, cheap eats and a sunset view — where solo travellers stop being solo.</p>
+      </div>
+      <div class="perk reveal d1">
+        <div class="ic" style="background:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h4>24-hour reception</h4>
+        <p>Late bus? Early flight? Someone's always awake to hand you a key and a chai.</p>
+      </div>
+      <div class="perk reveal d2">
+        <div class="ic" style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M5 8h9a3 3 0 010 6H7a3 3 0 000 6h11"/></svg></div>
+        <h4>No hidden fees</h4>
+        <p>What we quote is what you pay. Free cancellation, and taxes always included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROOMS ===== -->
+<section class="rooms sec" id="rooms">
+  <div class="wrap">
+    <div class="sechead center reveal">
+      <span class="pill mango" style="background:var(--mango)">Rooms &amp; dorms</span>
+      <h2 style="color:#fff">Pick your kind of stay.</h2>
+      <p>From a private double for two to a bunk in a buzzing dorm — all air-conditioned, all spotless.</p>
+    </div>
+    <div class="room-grid">
+      <article class="room reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1100&q=80" alt="Private Double Room" onerror="this.style.opacity=0"></div>
+        <div class="rb">
+          <div class="rtop"><h3>Private Double</h3><span class="sleeps">Sleeps 2</span></div>
+          <p>Your own cosy room with a comfy queen bed, ensuite bathroom and a window onto the street buzz.</p>
+          <div class="chips"><span>Air-conditioned</span><span>Ensuite bath</span><span>Queen bed</span><span>Smart TV</span><span>Free Wi-Fi</span></div>
+          <a href="#contact" class="btn dark">Check availability <span class="ar">→</span></a>
+        </div>
+      </article>
+      <article class="room reveal d1">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1100&q=80" alt="Family Room" onerror="this.style.opacity=0"></div>
+        <div class="rb">
+          <div class="rtop"><h3>Family Room</h3><span class="sleeps">Sleeps 4</span></div>
+          <p>Room to spread out — a double plus bunk beds, perfect for families or a group of friends.</p>
+          <div class="chips"><span>Air-conditioned</span><span>Ensuite bath</span><span>Double + bunks</span><span>Extra storage</span><span>Free Wi-Fi</span></div>
+          <a href="#contact" class="btn dark">Check availability <span class="ar">→</span></a>
+        </div>
+      </article>
+      <article class="room reveal d2">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1100&q=80" alt="Female Dorm" onerror="this.style.opacity=0"></div>
+        <div class="rb">
+          <div class="rtop"><h3>Women's Dorm</h3><span class="sleeps">6 beds</span></div>
+          <p>A bright, women-only dorm with curtained pod bunks, reading lights and a big personal locker each.</p>
+          <div class="chips"><span>Women only</span><span>Air-conditioned</span><span>Privacy curtains</span><span>Big lockers</span><span>Charging points</span></div>
+          <a href="#contact" class="btn dark">Check availability <span class="ar">→</span></a>
+        </div>
+      </article>
+      <article class="room reveal d3">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1626265774643-f1943311a86b?auto=format&fit=crop&w=1100&q=80" alt="Mixed Dorm" onerror="this.style.opacity=0"></div>
+        <div class="rb">
+          <div class="rtop"><h3>Mixed Dorm</h3><span class="sleeps">8 beds</span></div>
+          <p>The classic backpacker bunk — the best value in the house, and the easiest place to make a friend.</p>
+          <div class="chips"><span>Air-conditioned</span><span>Pod bunks</span><span>Privacy curtains</span><span>Lockers</span><span>Reading light</span></div>
+          <a href="#contact" class="btn dark">Check availability <span class="ar">→</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOCIAL SPACES ===== -->
+<section class="spaces sec" id="spaces">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="pill jade">More than a bed</span>
+      <h2>Spaces built for hanging out.</h2>
+      <p>Everything you need to settle in, get stuff done and meet the rest of the house.</p>
+    </div>
+    <div class="sp-grid">
+      <div class="sp reveal"><div class="em" style="background:#FFE8CC">☕</div><h4>Rooftop Café</h4><p>Coffee, snacks and sunset views over the city.</p></div>
+      <div class="sp reveal d1"><div class="em" style="background:#DCFCE7">🍳</div><h4>Common Kitchen</h4><p>Cook your own — fridge, hob and free spices.</p></div>
+      <div class="sp reveal d2"><div class="em" style="background:#E0E7FF">💻</div><h4>Co-work Corner</h4><p>Desks, fast Wi-Fi and plugs for the digital nomads.</p></div>
+      <div class="sp reveal d3"><div class="em" style="background:#FFE4E6">🎮</div><h4>Game Lounge</h4><p>Carrom, console and movie nights on weekends.</p></div>
+      <div class="sp reveal"><div class="em" style="background:#FEF9C3">🧺</div><h4>Self Laundry</h4><p>Washer, dryer and a line on the terrace.</p></div>
+      <div class="sp reveal d1"><div class="em" style="background:#E0E7FF">🔒</div><h4>Lockers &amp; Storage</h4><p>Free luggage drop before check-in or after.</p></div>
+      <div class="sp reveal d2"><div class="em" style="background:#DCFCE7">🚲</div><h4>Bike &amp; Scooter Hire</h4><p>Explore the backwaters on two wheels.</p></div>
+      <div class="sp reveal d3"><div class="em" style="background:#FFE8CC">🗺️</div><h4>Free Walking Tours</h4><p>Daily Fort Kochi walk led by our crew.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPLORE ===== -->
+<section class="explore sec" id="explore">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="pill ghost">The neighbourhood</span>
+      <h2 style="color:#fff">Everything's a short hop away.</h2>
+      <p>NEST sits bang in the middle of Ernakulam — walk, hop the metro or jump a ferry.</p>
+    </div>
+    <div class="ex-grid">
+      <div class="ex reveal"><div class="dist">2<small>min walk</small></div><h4>Ernakulam Metro</h4><p>The whole city on one cheap, cool line — including a quick ride to Lulu Mall.</p></div>
+      <div class="ex reveal d1"><div class="dist">8<small>min walk</small></div><h4>Marine Drive</h4><p>The harbour-front promenade for evening strolls, street food and sunset selfies.</p></div>
+      <div class="ex reveal d2"><div class="dist">15<small>min ferry</small></div><h4>Fort Kochi</h4><p>Chinese fishing nets, café-lined lanes and the Biennale — best by the cheap public ferry.</p></div>
+      <div class="ex reveal"><div class="dist">5<small>min walk</small></div><h4>Ernakulam Junction</h4><p>Trains and the KSRTC bus stand — handy for late arrivals and early getaways.</p></div>
+      <div class="ex reveal d1"><div class="dist">2<small>min walk</small></div><h4>Cheap Eats Lane</h4><p>Local thalis, biryani, dosa joints and tea stalls right on the doorstep.</p></div>
+      <div class="ex reveal d2"><div class="dist">45<small>min by bus</small></div><h4>Cochin Airport</h4><p>Direct AC airport buses from nearby — we'll point you to the right stop.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="reviews sec" id="reviews">
+  <div class="wrap">
+    <div class="sechead center reveal">
+      <span class="pill coral">Loved by travellers</span>
+      <h2>3,000 happy guests can't be wrong.</h2>
+    </div>
+    <div class="score-row reveal d1">
+      <div class="sc"><span class="v">9.2</span><div class="s"><b>Hostelworld</b><span>Superb · "Fabulous"</span></div></div>
+      <div class="sc"><span class="v">4.6</span><div class="s"><b>Google ★★★★★</b><span>3,100+ reviews</span></div></div>
+      <div class="sc"><span class="v">9.0</span><div class="s"><b>Booking.com</b><span>Superb · Kochi</span></div></div>
+    </div>
+    <div class="rev-grid">
+      <div class="rc reveal">
+        <div class="st">★★★★★</div>
+        <blockquote>Honestly the best value in Kochi. Clean dorm, freezing AC (in a good way!), and the rooftop café crew helped me plan my whole backwater trip.</blockquote>
+        <div class="who"><div class="av" style="background:#FFE8CC">L</div><div><div class="nm">Lena M.</div><div class="mt">Solo traveller · Germany</div></div></div>
+      </div>
+      <div class="rc reveal d1">
+        <div class="st">★★★★★</div>
+        <blockquote>Stayed a week while interning in the city. Co-work corner was a lifesaver, the metro is right there, and I made actual friends. Will be back.</blockquote>
+        <div class="who"><div class="av" style="background:#E0E7FF">A</div><div><div class="nm">Aravind P.</div><div class="mt">Student · Chennai</div></div></div>
+      </div>
+      <div class="rc reveal d2">
+        <div class="st">★★★★★</div>
+        <blockquote>We booked the family room on a tight budget and it was spotless and safe. The staff stored our bags for free on the last day. Brilliant.</blockquote>
+        <div class="who"><div class="av" style="background:#DCFCE7">R</div><div><div class="nm">The Rahmans</div><div class="mt">Family of four · Kerala</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq sec" id="faq">
+  <div class="wrap">
+    <div class="sechead center reveal">
+      <span class="pill grape">Good to know</span>
+      <h2>The quick questions.</h2>
+    </div>
+    <div class="faq-list reveal d1">
+      <div class="qa"><button>What time is check-in and check-out?<span class="sign">+</span></button><div class="ans"><p>Check-in is from 1 pm and check-out by 11 am. Reception is open 24 hours, so late or early arrivals are no problem — just let us know your timing.</p></div></div>
+      <div class="qa"><button>Is breakfast included?<span class="sign">+</span></button><div class="ans"><p>A light breakfast — tea, coffee, fruit and toast — is on the house at the rooftop café. Full Kerala breakfasts and cheap local joints are a two-minute walk away.</p></div></div>
+      <div class="qa"><button>Are the women's dorms secure?<span class="sign">+</span></button><div class="ans"><p>Yes. Our women-only dorm has key-card access, CCTV in all common areas, privacy curtains on every pod and a large personal locker for each guest.</p></div></div>
+      <div class="qa"><button>Do you offer free cancellation?<span class="sign">+</span></button><div class="ans"><p>Most stays can be cancelled free up to 24 hours before arrival. Message us on WhatsApp and we'll confirm the terms for your dates.</p></div></div>
+      <div class="qa"><button>Is there parking?<span class="sign">+</span></button><div class="ans"><p>We have limited two-wheeler parking and can arrange nearby secure car parking on request. Most guests find the metro easier than driving in the city.</p></div></div>
+      <div class="qa"><button>Can I store my luggage before check-in?<span class="sign">+</span></button><div class="ans"><p>Always — free luggage storage is available before check-in and after check-out, so you can make the most of your first and last day in Kochi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BAND ===== -->
+<section class="ctaband sec">
+  <div class="wrap">
+    <h2 class="reveal">Ready when you are.</h2>
+    <p class="reveal d1">Tell us your dates and how many of you — we'll sort the rest in a quick message.</p>
+    <div class="row reveal d2">
+      <a href="https://wa.me/919544004825" class="btn coral">Message us on WhatsApp <span class="ar">→</span></a>
+      <a href="tel:+919544004825" class="btn white">Call NEST</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact sec" id="contact">
+  <div class="wrap con-grid">
+    <div class="con-info reveal">
+      <span class="pill grape">Say hi</span>
+      <h2>Find us &amp; book a bed.</h2>
+      <p>No booking fees, no forms. WhatsApp or call and a real person will hold your room or bunk straight away.</p>
+      <div class="con-row">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.4-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></div>
+        <div><div class="k">Call / WhatsApp</div><div class="v"><a href="tel:+919544004825">+91 95 4400 4825</a></div></div>
+      </div>
+      <div class="con-row">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+        <div><div class="k">Email</div><div class="v"><a href="mailto:hey@nestkochi.example">hey@nestkochi.example</a></div></div>
+      </div>
+      <div class="con-row">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="k">Find us</div><div class="v">Near Ernakulam Metro, M.G. Road,<br>Kochi, Kerala 682011</div></div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://wa.me/919544004825" class="btn grape">WhatsApp us <span class="ar">→</span></a>
+        <a href="#" class="btn line">Follow on Instagram</a>
+      </div>
+    </div>
+    <div class="map reveal d1">
+      <iframe loading="lazy" title="NEST Kochi location"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=76.27%2C9.96%2C76.31%2C10.00&layer=mapnik&marker=9.98,76.29"></iframe>
+      <div class="ml"><div class="k">In the middle of it</div><div class="v">Ernakulam, Kochi</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand"><span class="b"></span>NEST</div>
+        <p>A bright, friendly budget hotel in the heart of Kochi — private rooms, clean dorms and a rooftop full of good people. Stay smart, spend less.</p>
+        <div class="foot-soc">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h-3a4 4 0 00-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.5A8 8 0 1112 20a8 8 0 01-4-1L3 21z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Stay</h5>
+        <a href="#rooms">Private rooms</a>
+        <a href="#rooms">Dorms</a>
+        <a href="#spaces">Spaces</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="#explore">The neighbourhood</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#why">Why NEST</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>Reach us</h5>
+        <p>Near Ernakulam Metro<br>M.G. Road, Kochi 682011</p>
+        <a href="tel:+919544004825">+91 95 4400 4825</a>
+        <a href="mailto:hey@nestkochi.example">hey@nestkochi.example</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 NEST Kochi. Stay smart, spend less.</span>
+      <span class="credit">Designed &amp; developed by <a href="https://empoweraitech.in" target="_blank" rel="noopener">Empower AI Tech</a>, Kochi</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/919544004825" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.06c-.25.69-1.45 1.32-2 1.4-.53.08-1.2.11-1.94-.12-.45-.14-1.02-.33-1.76-.65-3.1-1.34-5.12-4.46-5.28-4.66-.15-.2-1.26-1.67-1.26-3.19s.8-2.27 1.08-2.58c.28-.31.61-.39.82-.39.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.07.93 2.22.08.15.13.33.02.53-.1.2-.16.33-.31.5-.15.18-.32.39-.46.53-.15.15-.31.31-.13.61.18.3.8 1.32 1.71 2.13 1.18 1.05 2.17 1.38 2.48 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.25.69-.15.28.1 1.77.83 2.08.98.31.15.51.23.59.35.07.13.07.71-.18 1.4z"/></svg>
+</a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){ nav.classList.toggle('scrolled', window.scrollY>40); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  var burger=document.getElementById('burger'), drawer=document.getElementById('drawer');
+  var toggle=function(o){ burger.classList.toggle('open',o); drawer.classList.toggle('open',o); document.body.style.overflow=o?'hidden':''; };
+  burger.addEventListener('click',function(){ toggle(!drawer.classList.contains('open')); });
+  drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ toggle(false); }); });
+
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.qa button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var qa=b.parentElement, ans=qa.querySelector('.ans'), open=qa.classList.contains('open');
+      document.querySelectorAll('.qa').forEach(function(x){ x.classList.remove('open'); x.querySelector('.ans').style.maxHeight=null; });
+      if(!open){ qa.classList.add('open'); ans.style.maxHeight=ans.scrollHeight+'px'; }
+    });
+  });
+})();
+</script>
+</body>
+</html>
